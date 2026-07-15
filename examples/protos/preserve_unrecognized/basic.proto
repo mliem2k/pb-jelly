@@ -1,0 +1,27 @@
+syntax = "proto3";
+package basic;
+
+import "rust/extensions.proto";
+
+// `PersonV1` represents an older version of a schema, before the `email` field was added.
+//
+// `(rust.preserve_unrecognized)=true` tells pb-jelly to stash any fields it doesn't recognize
+// into a `_unrecognized` byte buffer, instead of silently dropping them. This means a service
+// still running the old schema can deserialize a message, pass it along (e.g. through a proxy
+// or a datastore), and any unrecognized fields will still be there when it's re-serialized,
+// ready to be understood by a newer service.
+message PersonV1 {
+    option (rust.preserve_unrecognized) = true;
+
+    uint64 id = 1;
+    string name = 2;
+}
+
+// `PersonV2` is the newer version of the same schema, with an `email` field added.
+message PersonV2 {
+    option (rust.preserve_unrecognized) = true;
+
+    uint64 id = 1;
+    string name = 2;
+    string email = 3;
+}

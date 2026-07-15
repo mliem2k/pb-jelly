@@ -17,6 +17,7 @@ proto_linked_list = { path = "gen/rust/proto/proto_linked_list" }
 proto_multi = { path = "gen/rust/proto/proto_multi" }
 proto_non_optional = { path = "gen/rust/proto/proto_non_optional" }
 proto_nullable_field = { path = "gen/rust/proto/proto_nullable_field" }
+proto_preserve_unrecognized = { path = "gen/rust/proto/proto_preserve_unrecognized" }
 proto_serde = { path = "gen/rust/proto/proto_serde" }
 proto_sso = { path = "gen/rust/proto/proto_sso" }
 proto_user = { path = "gen/rust/proto/proto_user" }
@@ -51,6 +52,10 @@ path = "src/non_optional/main.rs"
 [[bin]]
 name = "nullable_field"
 path = "src/nullable_field/main.rs"
+
+[[bin]]
+name = "preserve_unrecognized"
+path = "src/preserve_unrecognized/main.rs"
 
 [[bin]]
 name = "serde"

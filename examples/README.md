@@ -24,6 +24,9 @@ How directory structure of protos effects the module structure of the generated 
 ### non_optional
 Making non-optional `enum` fields, and `oneof`s.
 
+### preserve_unrecognized
+Using the `(rust.preserve_unrecognized)` extension to preserve fields a message doesn't recognize, so they aren't lost when the message is re-serialized.
+
 ### serde
 All messages defined in a given `.proto` file derive [`Serialize`]("https://docs.rs/serde/1.0.114/serde/trait.Serialize.html") and [`Deserialize`]("https://docs.rs/serde/1.0.114/serde/trait.Deserialize.html").
 
